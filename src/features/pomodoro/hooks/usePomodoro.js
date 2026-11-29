@@ -12,6 +12,12 @@ const DEFAULT_SETTINGS = {
 	soundEnabled: true,
 };
 
+function getPhaseDurationMs(p, s) {
+	if (p === 'work') return s.workMinutes * 60_000;
+	if (p === 'short') return s.shortBreakMinutes * 60_000;
+	return s.longBreakMinutes * 60_000;
+}
+
 export function usePomodoro() {
 	const [settings, setSettings] = useLocalStorage('pomodoro_settings', DEFAULT_SETTINGS);
 	const [stats, setStats] = useLocalStorage('pomodoro_stats', { sessions: [] });
@@ -27,15 +33,9 @@ export function usePomodoro() {
 	const isRunningRef = useRef(isRunning);
 	const completePhaseRef = useRef();
 
-	function getPhaseDurationMs(p, s) {
-		if (p === 'work') return s.workMinutes * 60_000;
-		if (p === 'short') return s.shortBreakMinutes * 60_000;
-		return s.longBreakMinutes * 60_000;
-	}
-
 	useEffect(() => {
 		if (!isRunning) setRemainingMs(getPhaseDurationMs(phase, settings));
-	}, [phase, settings.workMinutes, settings.shortBreakMinutes, settings.longBreakMinutes, isRunning]);
+	}, [phase, settings, isRunning]);
 
 	const formattedTime = useMemo(() => {
 		const totalSeconds = Math.max(0, Math.round(remainingMs / 1000));
@@ -50,14 +50,14 @@ export function usePomodoro() {
 		lastTickTsRef.current = performance.now();
 		if (!sessionStartRef.current) sessionStartRef.current = Date.now();
 		// RAF will be scheduled by the effect when isRunning becomes true
-	}, [isRunning]);
+	}, [isRunning, setIsRunning]);
 
 	const pause = useCallback(() => {
 		setIsRunning(false);
 		if (tickRef.current) cancelAnimationFrame(tickRef.current);
 		tickRef.current = null;
 		lastTickTsRef.current = null;
-	}, []);
+	}, [setIsRunning]);
 
 	const reset = useCallback(() => {
 		pause();
@@ -71,7 +71,7 @@ export function usePomodoro() {
 		setRemainingMs(getPhaseDurationMs(nextPhase, settings));
 		sessionStartRef.current = null;
 		// Auto-start logic will be handled by useEffect that watches for phase changes
-	}, [setPhase, settings]);
+	}, [setIsRunning, setPhase, settings]);
 
 	const completePhase = useCallback(() => {
 		if (completionInProgressRef.current) return;
@@ -171,7 +171,7 @@ export function usePomodoro() {
 		} else if (previousPhaseRef.current !== phase) {
 			previousPhaseRef.current = phase;
 		}
-	}, [phase, settings.autoStartNext, isRunning]);
+	}, [phase, settings.autoStartNext, isRunning, setIsRunning]);
 
 	const setSetting = useCallback((name, value) => {
 		setSettings((prev) => ({ ...prev, [name]: value }));
