@@ -25,28 +25,28 @@ export default function Settings({ settings, setSetting }) {
 				</label>
 			</div>
 			<div className="settings-toggles">
-				<label className="toggle-row">
+				<div className="toggle-row">
 					<div className="toggle-info">
-						<span className="toggle-label">Auto iniciar siguiente fase</span>
+						<label className="toggle-label" htmlFor="toggle-auto-start">Auto iniciar siguiente fase</label>
 						<span className="toggle-desc">Inicia automáticamente la siguiente fase al completar</span>
 					</div>
-					<label className="toggle-switch">
-						<input type="checkbox" checked={settings.autoStartNext}
+					<label className="toggle-switch" aria-label="Auto iniciar siguiente fase">
+						<input id="toggle-auto-start" type="checkbox" checked={settings.autoStartNext}
 							onChange={(e) => setSetting('autoStartNext', e.target.checked)} />
 						<span className="toggle-slider"></span>
 					</label>
-				</label>
-				<label className="toggle-row">
+				</div>
+				<div className="toggle-row">
 					<div className="toggle-info">
-						<span className="toggle-label">Sonido al finalizar</span>
+						<label className="toggle-label" htmlFor="toggle-sound-enabled">Sonido al finalizar</label>
 						<span className="toggle-desc">Reproduce un sonido cuando la fase termine</span>
 					</div>
-					<label className="toggle-switch">
-						<input type="checkbox" checked={settings.soundEnabled}
+					<label className="toggle-switch" aria-label="Sonido al finalizar">
+						<input id="toggle-sound-enabled" type="checkbox" checked={settings.soundEnabled}
 							onChange={(e) => setSetting('soundEnabled', e.target.checked)} />
 						<span className="toggle-slider"></span>
 					</label>
-				</label>
+				</div>
 			</div>
 		</div>
 	);
