@@ -22,7 +22,7 @@ export function usePomodoro() {
 	const [settings, setSettings] = useLocalStorage('pomodoro_settings', DEFAULT_SETTINGS);
 	const [stats, setStats] = useLocalStorage('pomodoro_stats', { sessions: [] });
 	const [phase, setPhase] = useLocalStorage('pomodoro_phase', 'work'); // 'work' | 'short' | 'long'
-	const [isRunning, setIsRunning] = useLocalStorage('pomodoro_running', false);
+	const [isRunning, setIsRunning] = useState(false);
 	const [completedWorkIntervals, setCompletedWorkIntervals] = useLocalStorage('pomodoro_completed_intervals', 0);
 	const [remainingMs, setRemainingMs] = useState(() => getPhaseDurationMs(phase, settings));
 	const tickRef = useRef(null);
