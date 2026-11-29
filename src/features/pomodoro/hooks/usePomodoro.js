@@ -134,10 +134,6 @@ export function usePomodoro() {
 		}
 	};
 
-	const tick = useCallback(() => {
-		tickFnRef.current();
-	}, []);
-
 	useEffect(() => {
 		if (isRunning) {
 			if (!tickRef.current) {
