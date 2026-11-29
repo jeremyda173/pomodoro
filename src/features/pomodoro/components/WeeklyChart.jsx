@@ -10,7 +10,6 @@ function getStartOfWeek(date) {
 function aggregateWeek(sessions) {
 	const now = new Date();
 	const start = getStartOfWeek(now);
-	const days = Array.from({ length: 7 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
 	const labels = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 	const totals = new Array(7).fill(0);
 	sessions.forEach((s) => {
