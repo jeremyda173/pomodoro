@@ -25,13 +25,18 @@ export function usePomodoro() {
 	const [isRunning, setIsRunning] = useState(false);
 	const [completedWorkIntervals, setCompletedWorkIntervals] = useLocalStorage('pomodoro_completed_intervals', 0);
 	const [remainingMs, setRemainingMs] = useState(() => getPhaseDurationMs(phase, settings));
-	const tickRef = useRef(null);
-	const lastTickTsRef = useRef(null);
+	const remainingMsRef = useRef(remainingMs);
+	const intervalRef = useRef(null);
+	const endTimeRef = useRef(null);
 	const sessionStartRef = useRef(null);
 	const completionInProgressRef = useRef(false);
 	const lastCompletionAtRef = useRef(0);
 	const isRunningRef = useRef(isRunning);
 	const completePhaseRef = useRef();
+
+	useEffect(() => {
+		remainingMsRef.current = remainingMs;
+	}, [remainingMs]);
 
 	useEffect(() => {
 		if (!isRunning) setRemainingMs(getPhaseDurationMs(phase, settings));
@@ -46,29 +51,40 @@ export function usePomodoro() {
 
 	const start = useCallback(() => {
 		if (isRunning) return;
+		endTimeRef.current = Date.now() + remainingMsRef.current;
 		setIsRunning(true);
-		lastTickTsRef.current = performance.now();
 		if (!sessionStartRef.current) sessionStartRef.current = Date.now();
-		// RAF will be scheduled by the effect when isRunning becomes true
 	}, [isRunning, setIsRunning]);
 
 	const pause = useCallback(() => {
+		if (endTimeRef.current) {
+			const next = Math.max(0, endTimeRef.current - Date.now());
+			setRemainingMs(next);
+			remainingMsRef.current = next;
+		}
+		endTimeRef.current = null;
 		setIsRunning(false);
-		if (tickRef.current) cancelAnimationFrame(tickRef.current);
-		tickRef.current = null;
-		lastTickTsRef.current = null;
+		if (intervalRef.current) {
+			clearInterval(intervalRef.current);
+			intervalRef.current = null;
+		}
 	}, [setIsRunning]);
 
 	const reset = useCallback(() => {
 		pause();
-		setRemainingMs(getPhaseDurationMs(phase, settings));
+		const duration = getPhaseDurationMs(phase, settings);
+		setRemainingMs(duration);
+		remainingMsRef.current = duration;
 		sessionStartRef.current = null;
 	}, [pause, phase, settings]);
 
 	const switchPhase = useCallback((nextPhase) => {
+		endTimeRef.current = null;
 		setIsRunning(false); // Stop current timer first
 		setPhase(nextPhase);
-		setRemainingMs(getPhaseDurationMs(nextPhase, settings));
+		const duration = getPhaseDurationMs(nextPhase, settings);
+		setRemainingMs(duration);
+		remainingMsRef.current = duration;
 		sessionStartRef.current = null;
 		// Auto-start logic will be handled by useEffect that watches for phase changes
 	}, [setIsRunning, setPhase, settings]);
@@ -112,47 +128,43 @@ export function usePomodoro() {
 		completePhaseRef.current = completePhase;
 	}, [completePhase]);
 
-	const tickFnRef = useRef();
-	tickFnRef.current = () => {
-		if (!isRunningRef.current) return;
-		const now = performance.now();
-		const delta = lastTickTsRef.current ? now - lastTickTsRef.current : 0;
-		lastTickTsRef.current = now;
-		setRemainingMs((ms) => {
-			const next = ms - delta;
-			if (next <= 0) {
-				setIsRunning(false);
-				if (completePhaseRef.current) {
-					setTimeout(() => completePhaseRef.current(), 0);
-				}
-				return 0;
+	const syncTimer = useCallback(() => {
+		if (!isRunningRef.current || !endTimeRef.current) return;
+		const next = Math.max(0, endTimeRef.current - Date.now());
+		setRemainingMs(next);
+		remainingMsRef.current = next;
+		if (next <= 0) {
+			endTimeRef.current = null;
+			setIsRunning(false);
+			if (intervalRef.current) {
+				clearInterval(intervalRef.current);
+				intervalRef.current = null;
 			}
-			return next;
-		});
-		if (isRunningRef.current) {
-			tickRef.current = requestAnimationFrame(tickFnRef.current);
+			if (completePhaseRef.current) {
+				setTimeout(() => completePhaseRef.current(), 0);
+			}
 		}
-	};
+	}, [setIsRunning]);
 
 	useEffect(() => {
 		if (isRunning) {
-			if (!tickRef.current) {
-				lastTickTsRef.current = performance.now();
-				tickRef.current = requestAnimationFrame(tickFnRef.current);
+			if (!endTimeRef.current) {
+				endTimeRef.current = Date.now() + remainingMsRef.current;
 			}
+			intervalRef.current = setInterval(syncTimer, 250);
 		} else {
-			if (tickRef.current) {
-				cancelAnimationFrame(tickRef.current);
-				tickRef.current = null;
+			if (intervalRef.current) {
+				clearInterval(intervalRef.current);
+				intervalRef.current = null;
 			}
 		}
 		return () => {
-			if (tickRef.current) {
-				cancelAnimationFrame(tickRef.current);
-				tickRef.current = null;
+			if (intervalRef.current) {
+				clearInterval(intervalRef.current);
+				intervalRef.current = null;
 			}
 		};
-	}, [isRunning]);
+	}, [isRunning, syncTimer]);
 
 	// Auto-start when phase changes if autoStartNext is enabled
 	const previousPhaseRef = useRef(phase);
@@ -161,8 +173,8 @@ export function usePomodoro() {
 		if (previousPhaseRef.current !== phase && settings.autoStartNext && !isRunning) {
 			const timer = setTimeout(() => {
 				if (!isRunning) {
+					endTimeRef.current = Date.now() + remainingMsRef.current;
 					setIsRunning(true);
-					lastTickTsRef.current = performance.now();
 					sessionStartRef.current = Date.now();
 				}
 			}, 200);
