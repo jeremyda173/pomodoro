@@ -38,9 +38,13 @@ export function usePomodoro() {
 		remainingMsRef.current = remainingMs;
 	}, [remainingMs]);
 
+	const currentPhaseDurationMs = getPhaseDurationMs(phase, settings);
+
 	useEffect(() => {
-		if (!isRunning) setRemainingMs(getPhaseDurationMs(phase, settings));
-	}, [phase, settings, isRunning]);
+		if (!isRunning && !sessionStartRef.current) {
+			setRemainingMs(currentPhaseDurationMs);
+		}
+	}, [currentPhaseDurationMs, isRunning]);
 
 	const formattedTime = useMemo(() => {
 		const totalSeconds = Math.max(0, Math.round(remainingMs / 1000));
