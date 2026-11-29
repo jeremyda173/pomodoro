@@ -582,3 +582,98 @@ body.theme-light .btn--secondary {
   --btn-bg: rgba(15, 23, 42, 0.08);
   --btn-border: rgba(15, 23, 42, 0.18);
 }
+
+/* Tasks */
+.tasks-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+.task-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.task-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: inherit;
+  box-sizing: border-box;
+}
+.task-target-input {
+  width: 60px !important;
+  text-align: center;
+}
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.04);
+}
+.task-item.is-active {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent), transparent 86%);
+}
+.task-item.is-completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.task-select {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  color: inherit;
+  text-align: left;
+  min-width: 0;
+}
+.task-select:hover {
+  border-color: transparent;
+}
+.task-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-count {
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+.task-delete {
+  min-width: 32px;
+  padding: 0 8px;
+}
+.task-empty {
+  text-align: center;
+  opacity: 0.65;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.active-task-banner {
+  font-size: 13px;
+  opacity: 0.85;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
