@@ -51,9 +51,23 @@ export default function Home() {
 		start();
 	}, [start]);
 
+	const toggleFocus = useCallback(async () => {
+		setFocus((f) => !f);
+		try {
+			if (!document.fullscreenElement) {
+				await document.documentElement.requestFullscreen();
+			} else {
+				await document.exitFullscreen();
+			}
+		} catch (err) {
+			void err;
+		}
+	}, []);
+
 	useEffect(() => {
 		const onKey = (e) => {
-			if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+			if (e.ctrlKey || e.metaKey || e.altKey) return;
+			if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 			if (e.key.toLowerCase() === 'p') {
 				if (isRunning) pause(); else handleStart();
 			}
@@ -69,21 +83,7 @@ export default function Home() {
 		};
 		window.addEventListener('keydown', onKey);
 		return () => window.removeEventListener('keydown', onKey);
-	}, [isRunning, pause, reset, switchPhase, phase, handleStart]);
-
-
-	const toggleFocus = async () => {
-		setFocus((f) => !f);
-		try {
-			if (!document.fullscreenElement) {
-				await document.documentElement.requestFullscreen();
-			} else {
-				await document.exitFullscreen();
-			}
-		} catch (err) {
-			void err;
-		}
-	};
+	}, [isRunning, pause, reset, switchPhase, phase, handleStart, toggleFocus]);
 
 	const totalMs = phase === 'work' ? settings.workMinutes * 60000 : phase === 'short' ? settings.shortBreakMinutes * 60000 : settings.longBreakMinutes * 60000;
 	const progress = Math.max(0, Math.min(1, 1 - (remainingMs / totalMs)));
