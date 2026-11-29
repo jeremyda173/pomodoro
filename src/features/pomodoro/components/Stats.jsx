@@ -9,6 +9,7 @@ function formatDate(ts) {
 
 export default function Stats({ stats, onClear }) {
     const [selectedIdx, setSelectedIdx] = useState(() => getMondayDayIndex(new Date()));
+    const [confirmClear, setConfirmClear] = useState(false);
     const start = getStartOfWeek(new Date());
     const { dayStart, dayEnd } = getDayBounds(start, selectedIdx);
     const dayStartTs = dayStart.getTime();
@@ -27,7 +28,36 @@ export default function Stats({ stats, onClear }) {
 		<div className="card">
 			<div className="row space-between">
 				<h3>Estadísticas</h3>
-				<button className="btn subtle" onClick={onClear}>Borrar historial</button>
+				{!confirmClear ? (
+					<button
+						type="button"
+						className="btn btn--sm subtle"
+						disabled={(stats.sessions || []).length === 0}
+						onClick={() => setConfirmClear(true)}
+					>
+						Borrar historial
+					</button>
+				) : (
+					<div className="btn-group">
+						<button
+							type="button"
+							className="btn btn--sm btn--danger"
+							onClick={() => {
+								onClear();
+								setConfirmClear(false);
+							}}
+						>
+							Confirmar
+						</button>
+						<button
+							type="button"
+							className="btn btn--sm btn--ghost"
+							onClick={() => setConfirmClear(false)}
+						>
+							Cancelar
+						</button>
+					</div>
+				)}
 			</div>
             <WeeklyChart sessions={stats.sessions} selectedIndex={selectedIdx} onSelect={setSelectedIdx} />
             <div className="stats-counters">
