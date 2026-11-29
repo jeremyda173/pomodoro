@@ -166,6 +166,16 @@ export function usePomodoro() {
 		};
 	}, [isRunning, syncTimer]);
 
+	useEffect(() => {
+		const onVisibilityChange = () => {
+			if (document.visibilityState === 'visible') {
+				syncTimer();
+			}
+		};
+		document.addEventListener('visibilitychange', onVisibilityChange);
+		return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+	}, [syncTimer]);
+
 	// Auto-start when phase changes if autoStartNext is enabled
 	const previousPhaseRef = useRef(phase);
 	useEffect(() => {
