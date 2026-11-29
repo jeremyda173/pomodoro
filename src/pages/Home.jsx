@@ -208,7 +208,6 @@ export default function Home() {
 					<Stats stats={stats} onClear={clearStats} />
 				</section>
 			</main>
-			<footer className="footer">Hecho con React • Notificaciones • Web Audio • LocalStorage</footer>
 		</div>
 	);
 }
