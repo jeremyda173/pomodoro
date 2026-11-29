@@ -19,12 +19,13 @@ export default function WeeklyChart({ sessions, selectedIndex, onSelect }) {
     const { labels, totals } = aggregateWeek(sessions || []);
 	const max = Math.max(30 * 60000, ...totals); // at least 30m for scale
 	const bars = totals.map((v) => Math.round((v / max) * 100));
+	const totalMinutes = Math.round(totals.reduce((sum, v) => sum + v, 0) / 60000);
 	const todayIdx = getMondayDayIndex(new Date()); // Monday=0
 	return (
 		<div className="weekly-chart">
 			<div className="weekly-chart-header">
 				<strong>Esta semana</strong>
-				<span className="muted">minutos trabajados</span>
+				<span className="muted">{totalMinutes} min trabajados</span>
 			</div>
             <div className="weekly-bars">
                 {bars.map((height, i) => (
