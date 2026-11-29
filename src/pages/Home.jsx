@@ -117,6 +117,35 @@ export default function Home() {
 			</header>
 			<main className="layout">
 				<section className="panel primary">
+					<div className="segmented" role="tablist" aria-label="Seleccionar fase">
+						<button
+							type="button"
+							role="tab"
+							aria-selected={phase === 'work'}
+							className={`btn btn--sm${phase === 'work' ? ' is-active' : ''}`}
+							onClick={() => switchPhase('work')}
+						>
+							Trabajo
+						</button>
+						<button
+							type="button"
+							role="tab"
+							aria-selected={phase === 'short'}
+							className={`btn btn--sm${phase === 'short' ? ' is-active' : ''}`}
+							onClick={() => switchPhase('short')}
+						>
+							Descanso corto
+						</button>
+						<button
+							type="button"
+							role="tab"
+							aria-selected={phase === 'long'}
+							className={`btn btn--sm${phase === 'long' ? ' is-active' : ''}`}
+							onClick={() => switchPhase('long')}
+						>
+							Descanso largo
+						</button>
+					</div>
 					<Timer
 						phase={phase}
 						formattedTime={formattedTime}
