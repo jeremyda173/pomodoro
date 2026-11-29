@@ -19,7 +19,7 @@ function getPhaseDurationMs(p, s) {
 	return s.longBreakMinutes * 60_000;
 }
 
-export function usePomodoro() {
+export function usePomodoro({ onWorkComplete } = {}) {
 	const [settings, setSettings] = useLocalStorage('pomodoro_settings', DEFAULT_SETTINGS);
 	const [stats, setStats] = useLocalStorage('pomodoro_stats', { sessions: [] });
 	const [phase, setPhase] = useLocalStorage('pomodoro_phase', 'work'); // 'work' | 'short' | 'long'
@@ -115,6 +115,7 @@ export function usePomodoro() {
 				};
 			});
 			setCompletedWorkIntervals((n) => n + 1);
+			if (onWorkComplete) onWorkComplete();
 		}
 		if (phase === 'work') {
 			const shouldLong = (completedWorkIntervals + 1) % settings.intervalsBeforeLongBreak === 0;
@@ -123,7 +124,7 @@ export function usePomodoro() {
 			switchPhase('work');
 		}
 		setTimeout(() => { completionInProgressRef.current = false; }, 300);
-	}, [phase, settings, completedWorkIntervals, switchPhase, setStats, setCompletedWorkIntervals]);
+	}, [phase, settings, completedWorkIntervals, switchPhase, setStats, setCompletedWorkIntervals, onWorkComplete]);
 
 	useEffect(() => {
 		isRunningRef.current = isRunning;

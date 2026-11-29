@@ -7,8 +7,22 @@ import Settings from '../features/pomodoro/components/Settings';
 import Stats from '../features/pomodoro/components/Stats';
 import { ensureNotificationPermission } from '../features/pomodoro/services/notifications';
 import { initAudio } from '../features/pomodoro/services/soundManager';
+import { useTasks } from '../features/tasks/hooks/useTasks';
+import TaskList from '../features/tasks/components/TaskList';
 
 export default function Home() {
+	const {
+		tasks,
+		activeTaskId,
+		activeTask,
+		addTask,
+		toggleTask,
+		removeTask,
+		selectTask,
+		incrementActiveTask,
+		clearCompleted,
+	} = useTasks();
+
 	const {
 		phase,
 		isRunning,
@@ -25,7 +39,7 @@ export default function Home() {
 		resetSettings,
 		clearStats,
 		testSound,
-	} = usePomodoro();
+	} = usePomodoro({ onWorkComplete: incrementActiveTask });
 
 	useEffect(() => {
 		ensureNotificationPermission();
@@ -168,6 +182,20 @@ export default function Home() {
 						onPause={pause}
 						onReset={reset}
 						onNext={() => switchPhase(phase === 'work' ? 'short' : phase === 'short' ? 'long' : 'work')}
+					/>
+					{activeTask && (
+						<div className="active-task-banner">
+							Enfocado en: <strong>{activeTask.title}</strong> ({activeTask.completedPomodoros || 0}/{activeTask.targetPomodoros || 1})
+						</div>
+					)}
+					<TaskList
+						tasks={tasks}
+						activeTaskId={activeTaskId}
+						onAdd={addTask}
+						onToggle={toggleTask}
+						onRemove={removeTask}
+						onSelect={selectTask}
+						onClearCompleted={clearCompleted}
 					/>
 				</section>
 				<section className="panel side">
