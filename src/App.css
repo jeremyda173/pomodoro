@@ -509,3 +509,30 @@ input[type="number"]::-webkit-outer-spin-button {
   font-weight: 800;
   opacity: 1;
 }
+
+.volume-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 10px;
+}
+
+.volume-label {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.volume-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volume-controls input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}

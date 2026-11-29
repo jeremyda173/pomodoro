@@ -22,6 +22,7 @@ export default function Home() {
 		switchPhase,
 		setSetting,
 		clearStats,
+		testSound,
 	} = usePomodoro();
 
 	useEffect(() => {
@@ -119,7 +120,7 @@ export default function Home() {
 					/>
 				</section>
 				<section className="panel side">
-					<Settings settings={settings} setSetting={setSetting} />
+					<Settings settings={settings} setSetting={setSetting} onTestSound={testSound} />
 					<Stats stats={stats} onClear={clearStats} />
 				</section>
 			</main>

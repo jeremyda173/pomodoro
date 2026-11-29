@@ -34,7 +34,7 @@ function NumberSetting({ label, value, min, max, onCommit }) {
 	);
 }
 
-export default function Settings({ settings, setSetting }) {
+export default function Settings({ settings, setSetting, onTestSound }) {
 	return (
 		<div className="card">
 			<h3>Configuración</h3>
@@ -91,6 +91,29 @@ export default function Settings({ settings, setSetting }) {
 						<span className="toggle-slider"></span>
 					</label>
 				</div>
+				{settings.soundEnabled && (
+					<div className="volume-row">
+						<label className="volume-label" htmlFor="sound-volume-range">
+							Volumen ({Math.round((settings.soundVolume ?? 0.6) * 100)}%)
+						</label>
+						<div className="volume-controls">
+							<input
+								id="sound-volume-range"
+								type="range"
+								min="0"
+								max="1"
+								step="0.05"
+								value={settings.soundVolume ?? 0.6}
+								onChange={(e) => setSetting('soundVolume', Number(e.target.value))}
+							/>
+							{onTestSound && (
+								<button type="button" className="btn btn--sm btn--ghost" onClick={onTestSound}>
+									Probar
+								</button>
+							)}
+						</div>
+					</div>
+				)}
 			</div>
 		</div>
 	);
