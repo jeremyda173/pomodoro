@@ -16,6 +16,7 @@ export default function Home() {
 		remainingMs,
 		settings,
 		stats,
+		completedWorkIntervals,
 		start,
 		pause,
 		reset,
@@ -116,7 +117,13 @@ export default function Home() {
 			</header>
 			<main className="layout">
 				<section className="panel primary">
-					<Timer phase={phase} formattedTime={formattedTime} progress={progress} />
+					<Timer
+						phase={phase}
+						formattedTime={formattedTime}
+						progress={progress}
+						completedWorkIntervals={completedWorkIntervals}
+						intervalsBeforeLongBreak={settings.intervalsBeforeLongBreak}
+					/>
 					<Controls
 						isRunning={isRunning}
 						onStart={handleStart}

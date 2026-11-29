@@ -1,5 +1,13 @@
-export default function Timer({ phase, formattedTime, progress = 0 }) {
+export default function Timer({
+	phase,
+	formattedTime,
+	progress = 0,
+	completedWorkIntervals = 0,
+	intervalsBeforeLongBreak = 4,
+}) {
 	const label = phase === 'work' ? 'Trabajo' : phase === 'short' ? 'Descanso corto' : 'Descanso largo';
+	const total = Math.max(1, intervalsBeforeLongBreak);
+	const currentCycle = (completedWorkIntervals % total) + 1;
 	const size = 260;
 	const stroke = 14;
 	const r = (size - stroke) / 2;
@@ -32,6 +40,9 @@ export default function Timer({ phase, formattedTime, progress = 0 }) {
 				</svg>
 				<div className="ring-content">
 					<div className="timer-time" aria-live="polite">{formattedTime}</div>
+					<div className="cycle-indicator">
+						{phase === 'long' ? 'Descanso largo' : `Ciclo ${currentCycle} de ${total}`}
+					</div>
 				</div>
 			</div>
 		</div>
