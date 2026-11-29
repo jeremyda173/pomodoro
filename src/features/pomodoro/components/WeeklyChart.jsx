@@ -1,11 +1,4 @@
-function getStartOfWeek(date) {
-	const d = new Date(date);
-	const day = d.getDay(); // 0 Sun ... 6 Sat
-	const diff = (day + 6) % 7; // make Monday=0
-	d.setHours(0, 0, 0, 0);
-	d.setDate(d.getDate() - diff);
-	return d;
-}
+import { getMondayDayIndex, getStartOfWeek } from '../utils/dateUtils';
 
 function aggregateWeek(sessions) {
 	const now = new Date();
@@ -26,7 +19,7 @@ export default function WeeklyChart({ sessions, selectedIndex, onSelect }) {
     const { labels, totals } = aggregateWeek(sessions || []);
 	const max = Math.max(30 * 60000, ...totals); // at least 30m for scale
 	const bars = totals.map((v) => Math.round((v / max) * 100));
-    const todayIdx = ((new Date().getDay() + 6) % 7); // Monday=0
+	const todayIdx = getMondayDayIndex(new Date()); // Monday=0
 	return (
 		<div className="weekly-chart">
 			<div className="weekly-chart-header">

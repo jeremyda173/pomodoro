@@ -1,25 +1,16 @@
 import { useMemo, useState } from 'react';
 import WeeklyChart from './WeeklyChart';
+import { getDayBounds, getMondayDayIndex, getStartOfWeek } from '../utils/dateUtils';
 
 function formatDate(ts) {
     const d = new Date(ts);
     return d.toLocaleString();
 }
 
-function getStartOfWeek(date) {
-    const d = new Date(date);
-    const day = d.getDay();
-    const diff = (day + 6) % 7; // Monday=0
-    d.setHours(0, 0, 0, 0);
-    d.setDate(d.getDate() - diff);
-    return d;
-}
-
 export default function Stats({ stats, onClear }) {
-    const [selectedIdx, setSelectedIdx] = useState(((new Date().getDay() + 6) % 7));
+    const [selectedIdx, setSelectedIdx] = useState(() => getMondayDayIndex(new Date()));
     const start = useMemo(() => getStartOfWeek(new Date()), []);
-    const dayStart = useMemo(() => new Date(start.getFullYear(), start.getMonth(), start.getDate() + selectedIdx), [start, selectedIdx]);
-    const dayEnd = useMemo(() => new Date(dayStart.getFullYear(), dayStart.getMonth(), dayStart.getDate() + 1), [dayStart]);
+    const { dayStart, dayEnd } = useMemo(() => getDayBounds(start, selectedIdx), [start, selectedIdx]);
 
     const daySessions = useMemo(() => (stats.sessions || []).filter((s) => {
         if (!s.completedAt) return false;
