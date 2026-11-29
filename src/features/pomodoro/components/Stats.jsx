@@ -30,19 +30,40 @@ export default function Stats({ stats, onClear }) {
     const workSessions = useMemo(() => daySessions.filter((s) => s.type === 'work'), [daySessions]);
     const workCount = workSessions.length;
     const workMinutes = Math.round(workSessions.reduce((sum, s) => sum + (s.durationMs || 0), 0) / 60000);
+
+    const handleExport = () => {
+        const payload = JSON.stringify(stats.sessions || [], null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `pomodoro-stats-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+    };
 	return (
 		<div className="card">
 			<div className="row space-between">
 				<h3>Estadísticas</h3>
 				{!confirmClear ? (
-					<button
-						type="button"
-						className="btn btn--sm subtle"
-						disabled={(stats.sessions || []).length === 0}
-						onClick={() => setConfirmClear(true)}
-					>
-						Borrar historial
-					</button>
+					<div className="btn-group">
+						<button
+							type="button"
+							className="btn btn--sm btn--ghost"
+							disabled={(stats.sessions || []).length === 0}
+							onClick={handleExport}
+						>
+							Exportar
+						</button>
+						<button
+							type="button"
+							className="btn btn--sm subtle"
+							disabled={(stats.sessions || []).length === 0}
+							onClick={() => setConfirmClear(true)}
+						>
+							Borrar historial
+						</button>
+					</div>
 				) : (
 					<div className="btn-group">
 						<button
