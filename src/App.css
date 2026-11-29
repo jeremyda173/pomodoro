@@ -19,6 +19,7 @@
 }
 
 /* Accent palettes */
+body.accent-default .app { --ring-start:#8ea2ff; --ring-end:#5b63ff; --accent:#646cff; }
 body.accent-rose .app { --ring-start:#ff9f7a; --ring-end:#ff5f6d; --accent:#ff6b6b; }
 body.accent-aqua .app { --ring-start:#7ae1ff; --ring-end:#3da4ff; --accent:#3da4ff; }
 body.accent-violet .app { --ring-start:#b392ff; --ring-end:#6f5cff; --accent:#7c6cff; }
