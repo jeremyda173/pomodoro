@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocalStorage } from '../../../shared/hooks/useLocalStorage';
-import { playEndChime } from '../services/soundManager';
+import { playEndChime, playTestChime } from '../services/soundManager';
 import { notify } from '../services/notifications';
 
 const DEFAULT_SETTINGS = {
@@ -10,6 +10,7 @@ const DEFAULT_SETTINGS = {
 	intervalsBeforeLongBreak: 4,
 	autoStartNext: true,
 	soundEnabled: true,
+	soundVolume: 0.6,
 };
 
 function getPhaseDurationMs(p, s) {
@@ -96,7 +97,7 @@ export function usePomodoro() {
 	const completePhase = useCallback(() => {
 		if (completionInProgressRef.current) return;
 		completionInProgressRef.current = true;
-		if (settings.soundEnabled) playEndChime();
+		if (settings.soundEnabled) playEndChime(settings.soundVolume ?? 0.6);
 		notify('Pomodoro', { body: phase === 'work' ? '¡Tiempo de descanso!' : '¡Hora de trabajar!' });
 		if (phase === 'work') {
 			const now = Date.now();
@@ -205,6 +206,10 @@ export function usePomodoro() {
 
 	const clearStats = useCallback(() => setStats({ sessions: [] }), [setStats]);
 
+	const testSound = useCallback(() => {
+		playTestChime(settings.soundVolume ?? 0.6);
+	}, [settings.soundVolume]);
+
 	return {
 		phase,
 		isRunning,
@@ -219,6 +224,7 @@ export function usePomodoro() {
 		switchPhase,
 		setSetting,
 		clearStats,
+		testSound,
 	};
 }
 
