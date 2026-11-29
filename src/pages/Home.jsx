@@ -68,6 +68,11 @@ export default function Home() {
 		const onKey = (e) => {
 			if (e.ctrlKey || e.metaKey || e.altKey) return;
 			if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+			if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+				e.preventDefault();
+				if (isRunning) pause(); else handleStart();
+				return;
+			}
 			if (e.key.toLowerCase() === 'p') {
 				if (isRunning) pause(); else handleStart();
 			}
