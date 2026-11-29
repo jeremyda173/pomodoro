@@ -2,6 +2,12 @@ import { useMemo, useState } from 'react';
 import WeeklyChart from './WeeklyChart';
 import { getDayBounds, getMondayDayIndex, getStartOfWeek } from '../utils/dateUtils';
 
+const SESSION_LABELS = {
+    work: 'Trabajo',
+    short: 'Descanso corto',
+    long: 'Descanso largo',
+};
+
 function formatDate(ts) {
     const d = new Date(ts);
     return d.toLocaleString();
@@ -84,7 +90,7 @@ export default function Stats({ stats, onClear }) {
 					<tbody>
                         {daySessions.slice(0, 20).map((s) => (
 							<tr key={s.id}>
-								<td>{s.type}</td>
+								<td>{SESSION_LABELS[s.type] || s.type}</td>
 								<td>{Math.round((s.durationMs || 0) / 60000)} min</td>
 								<td>{formatDate(s.completedAt)}</td>
 							</tr>
