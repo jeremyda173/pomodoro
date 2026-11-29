@@ -1,13 +1,17 @@
 #root {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(12px, 2vw, 24px);
+  box-sizing: border-box;
 }
 
 .app {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: calc(100vh - 2 * clamp(12px, 2vw, 24px));
   --ring-bg: rgba(255,255,255,0.08);
   --ring-start: #8ea2ff;
   --ring-end: #5b63ff;
@@ -60,8 +64,10 @@ body.accent-violet .app { --ring-start:#b392ff; --ring-end:#6f5cff; --accent:#7c
 
 .layout {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(340px, 1fr) 1.55fr;
   gap: 16px;
+  flex: 1;
+  align-items: start;
 }
 
 .panel {
@@ -71,6 +77,7 @@ body.accent-violet .app { --ring-start:#b392ff; --ring-end:#6f5cff; --accent:#7c
   padding: 20px;
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  min-width: 0;
 }
 
 .panel.primary {
@@ -81,9 +88,10 @@ body.accent-violet .app { --ring-start:#b392ff; --ring-end:#6f5cff; --accent:#7c
 }
 
 .panel.side {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 .timer {
@@ -101,8 +109,8 @@ body.accent-violet .app { --ring-start:#b392ff; --ring-end:#6f5cff; --accent:#7c
   font-size: 13px;
 }
 
-.ring-wrap { position: relative; }
-.ring { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35)); }
+.ring-wrap { position: relative; max-width: 100%; }
+.ring { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35)); max-width: 100%; height: auto; display: block; }
 .ring-content {
   position: absolute;
   inset: 0;
@@ -119,7 +127,7 @@ body.accent-violet .app { --ring-start:#b392ff; --ring-end:#6f5cff; --accent:#7c
   letter-spacing: 0.4px;
 }
 .timer-time {
-  font-size: 64px;
+  font-size: clamp(44px, 12vw, 64px);
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -417,9 +425,70 @@ input[type="number"]::-webkit-outer-spin-button {
   padding-top: 4px;
 }
 
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+  .panel.side {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .header {
+    padding: 12px;
+  }
+  .toolbar {
+    justify-content: center;
+  }
+  .toolbar-right {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .segmented {
+    width: 100%;
+  }
+  .segmented .btn {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 0.85rem;
+    min-width: 0;
+  }
+  .controls {
+    width: 100%;
+    justify-content: center;
+  }
+  .controls .btn {
+    flex: 1 1 auto;
+  }
+  .grid.two {
+    grid-template-columns: 1fr;
+  }
+  .task-form {
+    flex-wrap: wrap;
+  }
+  .task-input {
+    flex: 1 1 100%;
+  }
+  .task-target-input {
+    flex: 1;
+  }
+  .weekly-bars {
+    gap: 6px;
+    height: 140px;
+  }
+  .bar {
+    width: 18px;
   }
 }
 
@@ -433,7 +502,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .app.focus .timer-time {
-  font-size: 96px;
+  font-size: clamp(56px, 15vw, 96px);
 }
 
 /* Weekly chart */

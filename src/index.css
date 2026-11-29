@@ -26,8 +26,6 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
 }
@@ -42,8 +40,8 @@ body.theme-light { scrollbar-color: rgba(0,0,0,0.35) transparent; }
 body.theme-light *::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.3); }
 
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 1.15;
 }
 
 button {
