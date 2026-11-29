@@ -15,8 +15,16 @@ Aplicación de productividad con temporizador Pomodoro, notificaciones del naveg
 
 - `npm install` — instala dependencias
 - `npm run dev` — modo desarrollo
+- `npm run lint` — ejecuta ESLint
 - `npm run build` — produce build de producción
 - `npm run preview` — previsualiza el build
+
+## Atajos de teclado
+
+- `P` — iniciar / pausar
+- `R` — reiniciar fase actual
+- `N` — pasar a la siguiente fase
+- `F` — activar / salir del modo enfoque
 
 ## Permisos de notificaciones
 
@@ -28,8 +36,10 @@ Los navegadores requieren interacción del usuario para iniciar audio. El primer
 
 ## Estructura
 
-- `src/hooks/usePomodoro.js` — lógica del temporizador y fases
-- `src/hooks/useLocalStorage.js` — helper de persistencia
-- `src/lib/notifications.js` — permisos y envío de notificaciones
-- `src/lib/soundManager.js` — tono/chime de finalización (Web Audio)
-- `src/components/*` — UI (Timer, Controls, Settings, Stats)
+- `src/pages/Home.jsx` — página principal y coordinación de estado/atajos
+- `src/features/pomodoro/hooks/usePomodoro.js` — lógica del temporizador y fases
+- `src/features/pomodoro/services/notifications.js` — permisos y envío de notificaciones
+- `src/features/pomodoro/services/soundManager.js` — tono/chime de finalización (Web Audio)
+- `src/features/pomodoro/utils/dateUtils.js` — utilidades de fechas semanales
+- `src/features/pomodoro/components/*` — UI (`Timer`, `Controls`, `Settings`, `Stats`, `WeeklyChart`)
+- `src/shared/hooks/useLocalStorage.js` — helper de persistencia
