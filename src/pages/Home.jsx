@@ -7,6 +7,7 @@ import Settings from '../features/pomodoro/components/Settings';
 import Stats from '../features/pomodoro/components/Stats';
 import { ensureNotificationPermission } from '../features/pomodoro/services/notifications';
 import { initAudio } from '../features/pomodoro/services/soundManager';
+import { updateFavicon } from '../features/pomodoro/services/favicon';
 import { useTasks } from '../features/tasks/hooks/useTasks';
 import TaskList from '../features/tasks/components/TaskList';
 
@@ -48,6 +49,10 @@ export default function Home() {
 	useEffect(() => {
 		document.title = `${formattedTime} • ${phase === 'work' ? 'Trabajo' : phase === 'short' ? 'Descanso corto' : 'Descanso largo'} | Pomodoro`;
 	}, [formattedTime, phase]);
+
+	useEffect(() => {
+		updateFavicon(phase, isRunning);
+	}, [phase, isRunning]);
 
 	const [focus, setFocus] = useState(false);
 	const [theme, setTheme] = useLocalStorage('ui_theme', 'dark'); // 'dark' | 'light'
