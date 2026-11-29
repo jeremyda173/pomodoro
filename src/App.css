@@ -544,3 +544,41 @@ input[type="number"]::-webkit-outer-spin-button {
   flex: 1;
   accent-color: var(--accent);
 }
+
+/* Light theme surface overrides */
+body.theme-light .app {
+  --ring-bg: rgba(15, 23, 42, 0.10);
+}
+body.theme-light .header,
+body.theme-light .panel,
+body.theme-light .card,
+body.theme-light .stat-card,
+body.theme-light .weekly-chart,
+body.theme-light .toggle-row,
+body.theme-light .volume-row {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+body.theme-light .segmented,
+body.theme-light .phase-badge {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.65);
+}
+body.theme-light .segmented .btn.is-active {
+  background: rgba(15, 23, 42, 0.08);
+}
+body.theme-light input[type="number"],
+body.theme-light input[type="text"] {
+  border-color: rgba(15, 23, 42, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+}
+body.theme-light .btn--ghost,
+body.theme-light .btn.subtle {
+  --btn-bg: rgba(15, 23, 42, 0.04);
+  --btn-border: rgba(15, 23, 42, 0.14);
+}
+body.theme-light .btn--secondary {
+  --btn-bg: rgba(15, 23, 42, 0.08);
+  --btn-border: rgba(15, 23, 42, 0.18);
+}

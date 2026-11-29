@@ -36,16 +36,17 @@ export default function Home() {
 	}, [formattedTime, phase]);
 
 	const [focus, setFocus] = useState(false);
+	const [theme, setTheme] = useLocalStorage('ui_theme', 'dark'); // 'dark' | 'light'
 	const [accent, setAccent] = useLocalStorage('ui_accent', 'default'); // 'default' | 'rose' | 'aqua' | 'violet'
 
 	useEffect(() => {
-		document.body.classList.add('theme-dark');
-		document.body.classList.remove('theme-light');
+		document.body.classList.toggle('theme-dark', theme === 'dark');
+		document.body.classList.toggle('theme-light', theme === 'light');
 		document.body.classList.toggle('accent-rose', accent === 'rose');
 		document.body.classList.toggle('accent-aqua', accent === 'aqua');
 		document.body.classList.toggle('accent-violet', accent === 'violet');
 		document.body.classList.toggle('accent-default', accent === 'default');
-	}, [accent]);
+	}, [accent, theme]);
 
 	const handleStart = useCallback(() => {
 		initAudio();
@@ -111,6 +112,14 @@ export default function Home() {
 						</div>
 					</div>
 					<div className="toolbar-right">
+						<button
+							type="button"
+							className="btn btn--md btn--ghost"
+							onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+							aria-label="Cambiar tema"
+						>
+							{theme === 'dark' ? 'Tema claro' : 'Tema oscuro'}
+						</button>
 						<button className="btn btn--md btn--secondary" onClick={toggleFocus}>{focus ? 'Salir enfoque (F)' : 'Modo enfoque (F)'}</button>
 					</div>
 				</div>
