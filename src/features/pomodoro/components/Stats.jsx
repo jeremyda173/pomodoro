@@ -9,17 +9,20 @@ function formatDate(ts) {
 
 export default function Stats({ stats, onClear }) {
     const [selectedIdx, setSelectedIdx] = useState(() => getMondayDayIndex(new Date()));
-    const start = useMemo(() => getStartOfWeek(new Date()), []);
-    const { dayStart, dayEnd } = useMemo(() => getDayBounds(start, selectedIdx), [start, selectedIdx]);
+    const start = getStartOfWeek(new Date());
+    const { dayStart, dayEnd } = getDayBounds(start, selectedIdx);
+    const dayStartTs = dayStart.getTime();
+    const dayEndTs = dayEnd.getTime();
 
     const daySessions = useMemo(() => (stats.sessions || []).filter((s) => {
         if (!s.completedAt) return false;
-        const d = new Date(s.completedAt);
-        return d >= dayStart && d < dayEnd;
-    }), [stats.sessions, dayStart, dayEnd]);
+        const ts = new Date(s.completedAt).getTime();
+        return ts >= dayStartTs && ts < dayEndTs;
+    }), [stats.sessions, dayStartTs, dayEndTs]);
 
-    const workCount = daySessions.filter(s => s.type === 'work').length;
-    const workMinutes = Math.round(daySessions.reduce((sum, s) => sum + (s.durationMs || 0), 0) / 60000);
+    const workSessions = useMemo(() => daySessions.filter((s) => s.type === 'work'), [daySessions]);
+    const workCount = workSessions.length;
+    const workMinutes = Math.round(workSessions.reduce((sum, s) => sum + (s.durationMs || 0), 0) / 60000);
 	return (
 		<div className="card">
 			<div className="row space-between">
