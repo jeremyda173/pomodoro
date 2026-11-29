@@ -21,6 +21,7 @@ export default function Home() {
 		reset,
 		switchPhase,
 		setSetting,
+		resetSettings,
 		clearStats,
 		testSound,
 	} = usePomodoro();
@@ -120,7 +121,7 @@ export default function Home() {
 					/>
 				</section>
 				<section className="panel side">
-					<Settings settings={settings} setSetting={setSetting} onTestSound={testSound} />
+					<Settings settings={settings} setSetting={setSetting} onTestSound={testSound} onReset={resetSettings} />
 					<Stats stats={stats} onClear={clearStats} />
 				</section>
 			</main>

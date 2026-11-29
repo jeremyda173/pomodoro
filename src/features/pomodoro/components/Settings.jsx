@@ -34,10 +34,17 @@ function NumberSetting({ label, value, min, max, onCommit }) {
 	);
 }
 
-export default function Settings({ settings, setSetting, onTestSound }) {
+export default function Settings({ settings, setSetting, onTestSound, onReset }) {
 	return (
 		<div className="card">
-			<h3>Configuración</h3>
+			<div className="row space-between">
+				<h3>Configuración</h3>
+				{onReset && (
+					<button type="button" className="btn btn--sm btn--ghost" onClick={onReset}>
+						Restablecer
+					</button>
+				)}
+			</div>
 			<div className="grid two">
 				<NumberSetting
 					label="Trabajo (min)"

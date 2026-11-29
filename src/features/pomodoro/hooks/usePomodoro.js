@@ -204,6 +204,10 @@ export function usePomodoro() {
 		setSettings((prev) => ({ ...prev, [name]: value }));
 	}, [setSettings]);
 
+	const resetSettings = useCallback(() => {
+		setSettings(DEFAULT_SETTINGS);
+	}, [setSettings]);
+
 	const clearStats = useCallback(() => setStats({ sessions: [] }), [setStats]);
 
 	const testSound = useCallback(() => {
@@ -223,6 +227,7 @@ export function usePomodoro() {
 		reset,
 		switchPhase,
 		setSetting,
+		resetSettings,
 		clearStats,
 		testSound,
 	};
