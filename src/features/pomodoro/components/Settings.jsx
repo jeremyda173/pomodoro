@@ -1,28 +1,72 @@
+import { useEffect, useState } from 'react';
+
+function NumberSetting({ label, value, min, max, onCommit }) {
+	const [draft, setDraft] = useState(String(value));
+
+	useEffect(() => {
+		setDraft(String(value));
+	}, [value]);
+
+	const commit = () => {
+		const parsed = Number(draft);
+		const clamped = Number.isFinite(parsed) && draft.trim() !== ''
+			? Math.min(max, Math.max(min, Math.round(parsed)))
+			: value;
+		setDraft(String(clamped));
+		if (clamped !== value) onCommit(clamped);
+	};
+
+	return (
+		<label>
+			<span>{label}</span>
+			<input
+				type="number"
+				min={min}
+				max={max}
+				value={draft}
+				onChange={(e) => setDraft(e.target.value)}
+				onBlur={commit}
+				onKeyDown={(e) => {
+					if (e.key === 'Enter') e.currentTarget.blur();
+				}}
+			/>
+		</label>
+	);
+}
+
 export default function Settings({ settings, setSetting }) {
 	return (
 		<div className="card">
 			<h3>Configuración</h3>
 			<div className="grid two">
-				<label>
-					<span>Trabajo (min)</span>
-					<input type="number" min="1" max="90" value={settings.workMinutes}
-						onChange={(e) => setSetting('workMinutes', Number(e.target.value) || 1)} />
-				</label>
-				<label>
-					<span>Descanso corto (min)</span>
-					<input type="number" min="1" max="60" value={settings.shortBreakMinutes}
-						onChange={(e) => setSetting('shortBreakMinutes', Number(e.target.value) || 1)} />
-				</label>
-				<label>
-					<span>Descanso largo (min)</span>
-					<input type="number" min="1" max="60" value={settings.longBreakMinutes}
-						onChange={(e) => setSetting('longBreakMinutes', Number(e.target.value) || 1)} />
-				</label>
-				<label>
-					<span>Intervalos antes del largo</span>
-					<input type="number" min="1" max="10" value={settings.intervalsBeforeLongBreak}
-						onChange={(e) => setSetting('intervalsBeforeLongBreak', Math.max(1, Number(e.target.value) || 1))} />
-				</label>
+				<NumberSetting
+					label="Trabajo (min)"
+					value={settings.workMinutes}
+					min={1}
+					max={90}
+					onCommit={(v) => setSetting('workMinutes', v)}
+				/>
+				<NumberSetting
+					label="Descanso corto (min)"
+					value={settings.shortBreakMinutes}
+					min={1}
+					max={60}
+					onCommit={(v) => setSetting('shortBreakMinutes', v)}
+				/>
+				<NumberSetting
+					label="Descanso largo (min)"
+					value={settings.longBreakMinutes}
+					min={1}
+					max={60}
+					onCommit={(v) => setSetting('longBreakMinutes', v)}
+				/>
+				<NumberSetting
+					label="Intervalos antes del largo"
+					value={settings.intervalsBeforeLongBreak}
+					min={1}
+					max={10}
+					onCommit={(v) => setSetting('intervalsBeforeLongBreak', v)}
+				/>
 			</div>
 			<div className="settings-toggles">
 				<div className="toggle-row">
